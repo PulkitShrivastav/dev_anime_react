@@ -1,1 +1,98 @@
 @import "tailwindcss";
+
+:root {
+    /* Colors Associated With Nav Bar */
+    --color-navBackground: #aca9bb;
+    --color-logOutButtonBG: #2a2a2a;
+    --color-logOutIconFill: white;
+    --color-brand: #2a2a2a;
+    --color-navTextColor: #2a2a2a;
+
+    /* LogIn SignUp Comp Associated Colors */
+    --color-logInSignUpNavBG: #474554;
+    --color-logInSignUpNavText: white;
+    --color-logInSignUpNavBGHover: #aca9bb;
+    --color-logInSignUpNavTextHover: #474554;
+    --color-logInSignUpCompBorder: #2a2a2a;
+    --color-TextInput: #2a2a2a;
+    --color-TextInputLabel: white;
+    --color-TextSelection: #aca9bb;
+    --color-PassIconHover: #ff9d69;
+
+    /* Va;idation Associated colors */
+    --color-error: #c44f68;
+    --color-success: #a8c3a3;
+
+    /* Custom Button Associated colors */
+    --color-ButtonInactiveBG: #47455489;
+    --color-ButtonActiveBG: #474554;
+    --color-ButtonInactiveText: rgba(255, 255, 255, 0.6);
+    --color-ButtonActiveText: white;
+    --color-ButtonHover: #ff9d69;
+}
+
+[data-theme='new'] {
+    --color-bg: white;
+    --color-txt: black;
+}
+
+@theme {
+    --color-navBackground: var(--color-navBackground);
+    --color-logOutButtonBG: var(--color-logOutButtonBG);
+    --color-logOutIconFill: var(--color-logOutIconFill);
+    --color-brand: var(--color-brand);
+    --color-navTextColor: var(--color-navTextColor);
+    --color-logInSignUpNavBG: var(--color-logInSignUpNavBG);
+    --color-logInSignUpNavText: var(--color-logInSignUpNavText);
+    --color-logInSignUpNavBGHover: var(--color-logInSignUpNavBGHover);
+    --color-logInSignUpNavTextHover: var(--color-logInSignUpNavTextHover);
+    --color-TextInput: var(--color-TextInput);
+    --color-logInSignUpCompBorder: var(--color-logInSignUpCompBorder);
+    --color-TextInputLabel: var(--color-TextInputLabel);
+    --color-error: var(--color-error);
+    --color-success: var(--color-success);
+    --color-TextSelection: var(--color-TextSelection);
+    --color-PassIconHover: var(--color-PassIconHover);
+    --color-ButtonInactiveBG: var(--color-ButtonInactiveBG);
+    --color-ButtonActiveBG: var(--color-ButtonActiveBG);
+    --color-ButtonInactiveText: var(--color-ButtonInactiveText);
+    --color-ButtonActiveText: var(--color-ButtonActiveText);
+    --color-ButtonHover: var(--color-ButtonHover)
+}
+
+.josefin {
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+
+.fira {
+    font-family: "Fira Code", monospace;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.quicksand {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.exile {
+    font-family: "Exile", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.text-base {
+    font-size: (1rem, 0.96rem + 0.2vw, 1.125rem);
+}
+
+.text-sm {
+    font-size: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+}
+
+.text-xs {
+    font-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+}
