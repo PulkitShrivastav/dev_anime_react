@@ -22,6 +22,7 @@
     /* Va;idation Associated colors */
     --color-error: #c44f68;
     --color-success: #a8c3a3;
+    --color-warning: #ffb1a3;
 
     /* Custom Button Associated colors */
     --color-ButtonInactiveBG: #47455489;
@@ -57,7 +58,7 @@
     --color-ButtonActiveBG: var(--color-ButtonActiveBG);
     --color-ButtonInactiveText: var(--color-ButtonInactiveText);
     --color-ButtonActiveText: var(--color-ButtonActiveText);
-    --color-ButtonHover: var(--color-ButtonHover)
+    --color-ButtonHover: var(--color-ButtonHover) --color-warning: var(--color-warning)
 }
 
 .josefin {

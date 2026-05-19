@@ -33,7 +33,7 @@ const CustomButton = ({ label, active, onClick }: CustomButtonProps) => {
         tl.to(target, {
             y: -10,
             duration: 0.05,
-            delay: 0.5,
+            delay: 0.2,
             ease: 'linear'
         })
         tl.to(target, {
@@ -48,6 +48,12 @@ const CustomButton = ({ label, active, onClick }: CustomButtonProps) => {
             ease: 'linear'
         })
         tl.to(target, {
+            y: 0,
+            rotate: 0,
+            duration: 0.1,
+            ease: 'linear'
+        })
+        tl.to(target, {
             y: -5,
             rotate: -10,
             duration: 0.1,
@@ -55,11 +61,6 @@ const CustomButton = ({ label, active, onClick }: CustomButtonProps) => {
         })
         tl.to(target, {
             y: 0,
-            rotate: 5,
-            duration: 0.1,
-            ease: 'linear'
-        })
-        tl.to(target, {
             rotate: 0,
             duration: 0.1,
             ease: 'linear',
@@ -89,18 +90,19 @@ const CustomButton = ({ label, active, onClick }: CustomButtonProps) => {
                 ease: 'linear'
             })
             tl.to(target, {
+                y: 0,
+                rotate: 0,
+                duration: 0.1,
+                ease: 'linear'
+            })
+            tl.to(target, {
                 y: -5,
-                rotate: -10,
+                rotate: -5,
                 duration: 0.1,
                 ease: 'linear'
             })
             tl.to(target, {
                 y: 0,
-                rotate: 5,
-                duration: 0.1,
-                ease: 'linear'
-            })
-            tl.to(target, {
                 rotate: 0,
                 backgroundColor: inactiveBG,
                 color: inactiveText,
