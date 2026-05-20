@@ -95,6 +95,19 @@ const TextInput = ({
         }) : null
     }, [showMeter])
 
+    useEffect(() => {
+        if (validation_type !== 'confirm_password' && !showMeter && value.length !== 0) {
+            console.log(`${validation_type}, UseEffect called`)
+            checkFinalState()
+        }
+    }, [value])
+
+    useEffect(() => {
+        if (validation_type === 'confirm_password' && value.length > 0) {
+            checkFinalState()
+        }
+    }, [PasswordValue])
+
     const hoverPassIcon = (hover: boolean) => {
         const styles = getComputedStyle(document.documentElement)
         const hoverColor: string = styles.getPropertyValue('--color-PassIconHover').trim()
@@ -302,10 +315,16 @@ const TextInput = ({
             setMessage('Whitespace is not allowed.')
             runError()
             setValue(curr_val.substring(0, val_len - 1))
-        } else if (last_char === '@' && isAtPresent) {
+        } else if (!/^[^@]*@?[^@]*$/.test(curr_val)) {
             setMessage('Only single @ character allowed.')
             runError()
-            setValue(curr_val.substring(0, val_len - 1))
+            if (last_char === '@') {
+                setValue(curr_val.substring(0, val_len - 1))
+            } else {
+                const first_index = curr_val.indexOf('@')
+                const cleanValue = curr_val.slice(0, first_index + 1) + curr_val.slice(first_index + 1).replaceAll('@', '')
+                setValue(cleanValue)
+            }
         } else if (val_len !== 0 && !/[a-zA-Z0-9@.]/.test(last_char)) {
             setMessage('Special characters are not allowed.')
             runError()
@@ -393,7 +412,9 @@ const TextInput = ({
         if (!minPassChars || !showMeter) {
             return
         }
-
+        if (val_len > allowed_chars) {
+            curr_val = curr_val.substring(0, val_len - 1)
+        }
         if (/[^A-Za-z0-9]/.test(curr_val)) {
             points = points + 0.2
         } else {
@@ -583,8 +604,8 @@ const TextInput = ({
                 {showMeter && validation_type === 'password' ? <div ref={comp_meter}
                     className="px-2 py-1 text-TextInputLabel josefin rounded-b-md text-xs text-end">
                     <div>{`${value.length}/${allowed_chars}`}</div>
-                    <div className="w-[6rem] bg-[white] h-[5px] overflow-hidden border-2 border-[white]
-                    rounded-full flex items-center justify-center">
+                    <div className="w-[6rem] bg-[white] h-[7px] overflow-hidden border-2 border-[white]
+                    rounded-full flex items-center justify-center mb-1">
                         <div ref={comp_meter_indi} className="h-full bg-[black] w-full" ></div>
                     </div>
                 </div> : <div ref={comp_counter}

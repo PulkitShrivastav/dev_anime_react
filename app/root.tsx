@@ -37,7 +37,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <AuthProvider>
-          <NavBar />
           {children}
         </AuthProvider>
         <ScrollRestoration />
